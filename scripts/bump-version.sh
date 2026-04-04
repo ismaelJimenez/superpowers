@@ -21,9 +21,29 @@ fi
 
 # --- helpers ---
 
-# Read a dotted field path from a JSON file.
+# Read a dotted field path from a JSON or YAML file.
 # Handles both simple ("version") and nested ("plugins.0.version") paths.
-read_json_field() {
+read_field() {
+  local file="$1" field="$2"
+  if [[ "$file" == *.yml || "$file" == *.yaml ]]; then
+    read_yaml_field "$file" "$field"
+  else
+    read_json_field_impl "$file" "$field"
+  fi
+}
+
+# Write a dotted field path in a JSON or YAML file, preserving formatting.
+write_field() {
+  local file="$1" field="$2" value="$3"
+  if [[ "$file" == *.yml || "$file" == *.yaml ]]; then
+    write_yaml_field "$file" "$field" "$value"
+  else
+    write_json_field_impl "$file" "$field" "$value"
+  fi
+}
+
+# Read a dotted field path from a JSON file (implementation).
+read_json_field_impl() {
   local file="$1" field="$2"
   # Convert dot-path to jq path: "plugins.0.version" -> .plugins[0].version
   local jq_path
@@ -31,13 +51,27 @@ read_json_field() {
   jq -r "$jq_path" "$file"
 }
 
-# Write a dotted field path in a JSON file, preserving formatting.
-write_json_field() {
+# Write a dotted field path in a JSON file (implementation).
+write_json_field_impl() {
   local file="$1" field="$2" value="$3"
   local jq_path
   jq_path=$(echo "$field" | sed -E 's/\.([0-9]+)/[\1]/g' | sed 's/^/./' | sed 's/\.\././g')
   local tmp="${file}.tmp"
   jq "$jq_path = \"$value\"" "$file" > "$tmp" && mv "$tmp" "$file"
+}
+
+# Read a top-level field from a YAML file.
+read_yaml_field() {
+  local file="$1" field="$2"
+  # Only supports simple top-level fields (no nesting)
+  grep -E "^${field}:" "$file" | head -1 | sed -E 's/^[^:]+:[[:space:]]*//' | sed -E 's/^["'"'"']|["'"'"']$//g'
+}
+
+# Write a top-level field in a YAML file.
+write_yaml_field() {
+  local file="$1" field="$2" value="$3"
+  local tmp="${file}.tmp"
+  sed -E "s/^(${field}:).*/\1 ${value}/" "$file" > "$tmp" && mv "$tmp" "$file"
 }
 
 # Read the list of declared files from config.
@@ -68,7 +102,7 @@ cmd_check() {
       continue
     fi
     local ver
-    ver=$(read_json_field "$fullpath" "$field")
+    ver=$(read_field "$fullpath" "$field")
     printf "  %-45s  %s\n" "$path ($field)" "$ver"
     versions+=("$ver")
   done < <(declared_files)
@@ -101,7 +135,7 @@ cmd_audit() {
   current_version=$(
     while IFS=$'\t' read -r path field; do
       local fullpath="$REPO_ROOT/$path"
-      [[ -f "$fullpath" ]] && read_json_field "$fullpath" "$field"
+      [[ -f "$fullpath" ]] && read_field "$fullpath" "$field"
     done < <(declared_files) | sort | uniq -c | sort -rn | head -1 | awk '{print $2}'
   )
 
@@ -182,8 +216,8 @@ cmd_bump() {
       continue
     fi
     local old_ver
-    old_ver=$(read_json_field "$fullpath" "$field")
-    write_json_field "$fullpath" "$field" "$new_version"
+    old_ver=$(read_field "$fullpath" "$field")
+    write_field "$fullpath" "$field" "$new_version"
     printf "  %-45s  %s -> %s\n" "$path ($field)" "$old_ver" "$new_version"
   done < <(declared_files)
 

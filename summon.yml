@@ -1,0 +1,128 @@
+name: superpowers
+version: 5.0.7
+description: "Core skills library: TDD, debugging, collaboration patterns, and proven techniques"
+
+session_start:
+  content: skills/using-superpowers/SKILL.md
+  wrap: EXTREMELY_IMPORTANT
+  preamble: |
+    You have superpowers.
+
+    **Below is the full content of your 'superpowers:using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**
+
+entries:
+  brainstorming:
+    type: skill
+    description: >-
+      You MUST use this before any creative work - creating features, building
+      components, adding functionality, or modifying behavior. Explores user intent,
+      requirements and design before implementation.
+    file: skills/brainstorming/SKILL.md
+
+  dispatching-parallel-agents:
+    type: skill
+    description: >-
+      Use when facing 2+ independent tasks that can be worked on without shared
+      state or sequential dependencies
+    file: skills/dispatching-parallel-agents/SKILL.md
+    tools:
+      required: [Task]
+
+  executing-plans:
+    type: skill
+    description: >-
+      Use when you have a written implementation plan to execute in a separate
+      session with review checkpoints
+    file: skills/executing-plans/SKILL.md
+
+  finishing-a-development-branch:
+    type: skill
+    description: >-
+      Use when implementation is complete, all tests pass, and you need to decide
+      how to integrate the work - guides completion of development work by
+      presenting structured options for merge, PR, or cleanup
+    file: skills/finishing-a-development-branch/SKILL.md
+
+  receiving-code-review:
+    type: skill
+    description: >-
+      Use when receiving code review feedback, before implementing suggestions,
+      especially if feedback seems unclear or technically questionable - requires
+      technical rigor and verification, not performative agreement or blind
+      implementation
+    file: skills/receiving-code-review/SKILL.md
+
+  requesting-code-review:
+    type: skill
+    description: >-
+      Use when completing tasks, implementing major features, or before merging
+      to verify work meets requirements
+    file: skills/requesting-code-review/SKILL.md
+
+  subagent-driven-development:
+    type: skill
+    description: >-
+      Use when executing implementation plans with independent tasks in the
+      current session
+    file: skills/subagent-driven-development/SKILL.md
+    tools:
+      required: [Task]
+
+  systematic-debugging:
+    type: skill
+    description: >-
+      Use when encountering any bug, test failure, or unexpected behavior,
+      before proposing fixes
+    file: skills/systematic-debugging/SKILL.md
+
+  test-driven-development:
+    type: skill
+    description: >-
+      Use when implementing any feature or bugfix, before writing implementation code
+    file: skills/test-driven-development/SKILL.md
+
+  using-git-worktrees:
+    type: skill
+    description: >-
+      Use when starting feature work that needs isolation from current workspace
+      or before executing implementation plans - creates isolated git worktrees
+      with smart directory selection and safety verification
+    file: skills/using-git-worktrees/SKILL.md
+
+  using-superpowers:
+    type: skill
+    description: >-
+      Use when starting any conversation - establishes how to find and use skills,
+      requiring Skill tool invocation before ANY response including clarifying questions
+    file: skills/using-superpowers/SKILL.md
+
+  verification-before-completion:
+    type: skill
+    description: >-
+      Use when about to claim work is complete, fixed, or passing, before committing
+      or creating PRs - requires running verification commands and confirming output
+      before making any success claims; evidence before assertions always
+    file: skills/verification-before-completion/SKILL.md
+
+  writing-plans:
+    type: skill
+    description: >-
+      Use when you have a spec or requirements for a multi-step task, before
+      touching code
+    file: skills/writing-plans/SKILL.md
+
+  writing-skills:
+    type: skill
+    description: >-
+      Use when creating new skills, editing existing skills, or verifying skills
+      work before deployment
+    file: skills/writing-skills/SKILL.md
+
+  code-reviewer:
+    type: agent
+    description: >-
+      Use this agent when a major project step has been completed and needs to be
+      reviewed against the original plan and coding standards
+    file: agents/code-reviewer.md
+
+dependencies: {}
