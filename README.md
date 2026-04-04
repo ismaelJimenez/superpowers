@@ -101,6 +101,12 @@ To update:
 gemini extensions update superpowers
 ```
 
+### [Summon](https://github.com/ai-summon/summon) (all platforms)
+
+```bash
+summon install git+https://github.com/obra/superpowers
+```
+
 ### Verify Installation
 
 Start a new session in your chosen platform and ask for something that should trigger a skill (for example, "help me plan this feature" or "let's debug this issue"). The agent should automatically invoke the relevant superpowers skill.
